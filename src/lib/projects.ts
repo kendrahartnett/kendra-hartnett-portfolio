@@ -20,6 +20,22 @@ export type Project = {
 };
 const projectEntries: Project[] = [
   {
+    slug: "pondroot", name: "Pondroot",
+    category: "Capstone · AI-powered employment readiness",
+    summary: "A trusted bridge between overlooked talent and real employment opportunities. An employment readiness platform helping justice-impacted people recognize strengths, build a truthful résumé, and prepare for digital hiring.",
+    status: "Deployed application", image: "pondroot.webp",
+    alt: "Pondroot homepage", live: "https://pondroot.com/",
+    repo: "https://github.com/kendrahartnett/capstone-pondroot",
+    stack: ["Next.js", "TypeScript", "Neon PostgreSQL", "Claude", "Deepgram"],
+    problem: "Returning to work can mean navigating unfamiliar hiring portals, gaps in work history, and experience that conventional job titles fail to capture. Useful skills can remain invisible.",
+    audience: "Justice-impacted adults and people returning to work or navigating digital hiring with limited work history.",
+    features: ["Strengths discovery from typed or spoken experience, with suggestions the person confirms.", "Guided résumé editing, optional AI wording, live preview, and PDF downloads.", "English and Spanish guidance on applications, documents, and interview preparation.", "Optional accounts, explicitly saved work, and manual application tracking."],
+    architecture: "Next.js and React with TypeScript, Zod, and pdf-lib. Server routes integrate Claude for writing support and Deepgram for transcription. Neon Postgres and Better Auth support optional candidate saving.",
+    decision: "Keep people in control: AI wording connects to supplied facts and requires review. Guest exploration remains available without an account.",
+    limits: "Rooted Network employer partnerships, sharing, and introductions are a future direction. No jobs or interviews are promised. AI checks cannot guarantee factual accuracy.",
+    role: "Founded and created by Kendra Hartnett as a capstone for the Next Chapter AI Augmented Builders Apprenticeship.",
+  },
+  {
     slug: "eevora",
     name: "EEVORA",
     category: "Independent product · Practical AI",
@@ -173,7 +189,7 @@ const projectEntries: Project[] = [
     role: "Designed and built by Kendra Hartnett for her independent software and automation practice.",
   },
 ];
-const projectOrder = ["the-bridge", "ethical-apple", "eevora", "goodneighbor", "kendra-hartnett-services"];
+const projectOrder = ["pondroot", "the-bridge", "ethical-apple", "eevora", "goodneighbor", "kendra-hartnett-services"];
 export const projects = projectOrder.map((slug) => {
   const project = projectEntries.find((entry) => entry.slug === slug);
   if (!project) throw new Error(`Missing portfolio project: ${slug}`);

@@ -7,6 +7,7 @@ import { projects } from "@/lib/projects";
 import { caseSections } from "@/lib/case-studies";
 
 const workflowSteps: Record<string, string[]> = {
+  pondroot: ["Describe experience", "Confirm strengths", "Review résumé wording", "Prepare for applications"],
   "the-bridge": ["Post a need", "Run privacy checks", "Review uncertain drafts", "Approved organization claims", "Poster marks fulfilled"],
   "ethical-apple": ["Enter budget and household", "Choose meals with rules", "Adjust for pantry quantities", "Review list and estimates"],
   eevora: ["Explore a service", "Inspect illustrative workflow", "Pause for human review", "Contact EEVORA"],
@@ -85,7 +86,8 @@ export default async function ProjectPage({
             {workflowSteps[p.slug].map((step) => <li key={step}>{step}</li>)}
           </ol>
         </div>
-        <figure className="case-image">
+        {p.slug === "pondroot" && <section aria-label="Pondroot demo video" style={{ margin: "32px auto 0", maxWidth: 820 }}><h2>From potential to opportunity</h2><video controls playsInline preload="none" poster="/images/pondroot.webp" style={{ display: "block", width: "100%", aspectRatio: "16 / 9", objectFit: "contain", background: "#08060d", marginTop: 16, borderRadius: 8 }}><source src="/videos/pondroot-demo.mp4" type="video/mp4" />Your browser does not support embedded video.</video></section>}
+        {p.slug !== "pondroot" && <figure className="case-image">
           <Image
             src={`/images/${p.image.replace(".png", ".webp")}`}
             alt={p.alt}
@@ -103,7 +105,7 @@ export default async function ProjectPage({
                   ? "Homepage preview from the project repository"
                 : "Project image from the source repository"}
           </figcaption>
-        </figure>
+        </figure>}
       </section>
       <section className="light-section case-content">
         <div className="shell case-content-grid">

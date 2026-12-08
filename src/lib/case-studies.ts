@@ -15,6 +15,13 @@ export function caseSections(project: Project): CaseSection[] {
   };
 
   switch (project.slug) {
+    case "pondroot":
+      return [shared.problem, shared.built,
+        { label: "03 / ENGINEERING", title: "Practical tools, with human review", body: project.architecture },
+        { label: "04 / RESPONSIBLE AI", title: "Make experience visible without inventing it", body: project.decision },
+        { label: "05 / THE VISION", title: "A Rooted Network of opportunity", body: "The larger vision connects overlooked talent with verified fair-chance employers and trusted partners. Meaningful employer connections, confidence describing abilities, and sustainable employment are intended measures of impact, rather than claimed results." },
+        { label: "06 / CURRENT BOUNDARIES", title: "Building toward connection", body: project.limits },
+      ];
     case "the-bridge":
       return [
         shared.problem,
