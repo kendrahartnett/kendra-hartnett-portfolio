@@ -86,7 +86,7 @@ export default async function ProjectPage({
             {workflowSteps[p.slug].map((step) => <li key={step}>{step}</li>)}
           </ol>
         </div>
-        {p.slug === "pondroot" && <section aria-label="Pondroot demo video" style={{ margin: "32px auto 0", maxWidth: 820 }}><h2>From potential to opportunity</h2><video controls playsInline preload="none" poster="/images/pondroot.webp" style={{ display: "block", width: "100%", aspectRatio: "16 / 9", objectFit: "contain", background: "#08060d", marginTop: 16, borderRadius: 8 }}><source src="/videos/pondroot-demo.mp4" type="video/mp4" />Your browser does not support embedded video.</video></section>}
+        {p.slug === "pondroot" && <section id="demo" aria-label="Pondroot demo video" style={{ margin: "32px auto 0", maxWidth: 820, scrollMarginTop: 120 }}><h2>From potential to opportunity</h2><video controls playsInline preload="none" poster="/images/pondroot.webp" style={{ display: "block", width: "100%", aspectRatio: "16 / 9", objectFit: "contain", background: "#08060d", marginTop: 16, borderRadius: 8 }}><source src="/videos/pondroot-demo.mp4" type="video/mp4" />Your browser does not support embedded video.</video></section>}
         {p.slug !== "pondroot" && <figure className="case-image">
           <Image
             src={`/images/${p.image.replace(".png", ".webp")}`}

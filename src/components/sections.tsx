@@ -186,6 +186,11 @@ export function ProjectGrid({ all = true }: { all?: boolean }) {
               </Link>
             </div>
             <div className="project-external">
+              {p.slug === "pondroot" && (
+                <Link href="/projects/pondroot/#demo" aria-label="Play Pondroot demo video">
+                  Play video <ArrowUpRight size={13} />
+                </Link>
+              )}
               <a href={p.live} target="_blank" rel="noreferrer" aria-label={`Visit ${p.name} website`}>
                 Visit website <ArrowUpRight size={13} />
               </a>
